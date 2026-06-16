@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT-hendelser — Helsestasjon</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script>
+    firebase.initializeApp({
+        apiKey: "AIzaSyABu1y4x8bJz2yTRnOFvRNnsbLYR8tZOIo",
+        authDomain: "eksamen-54c9a.firebaseapp.com",
+        projectId: "eksamen-54c9a",
+        storageBucket: "eksamen-54c9a.firebasestorage.app",
+        messagingSenderId: "259569484426",
+        appId: "1:259569484426:web:364dc21020916be127a373",
+        measurementId: "G-JL4PXKTPE4"
+    });
+  </script>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <h1>IT-Hendelser Helsestasjon</h1>
+    <p id="firebase-status">Kobler til...</p>
+  </div>
+
+  <div class="container">
+
+    <div class="venstre">
+      <div class="boks">
+        <h2>Registrer ny hendelse</h2>
+   
+        <div>
+          <label>Tittel *</label>
+          <input type="text" id="tittel" placeholder="Hva er problemet?" maxlength="100">
+          <span class="error" id="err-tittel"></span>
+        </div>
+
+        <div>
+          <label>Kategori *</label>
+          <select id="kategori">
+            <option value="">-- Velg kategori --</option>
+            <option value="PC">PC</option>
+            <option value="Skriver">Skriver</option>
+            <option value="Nettverk">Nettverk</option>
+            <option value="Programvare">Programvare</option>
+          </select>
+          <span class="error" id="err-kategori"></span>
+        </div>
+
+        <div>
+          <label>Prioritet *</label>
+          <select id="prioritet">
+            <option value="">-- Velg prioritet --</option>
+            <option value="Lav">Lav</option>
+            <option value="Middels">Middels</option>
+            <option value="Høy">Høy</option>
+          </select>
+          <span class="error" id="err-prioritet"></span>
+        </div>
+
+        <div>
+          <label>Beskrivelse</label>
+          <textarea id="beskrivelse" placeholder="Fyll inn flere detaljer..." maxlength="500" rows="4"></textarea>
+        </div>
+
+        <button id="send-btn" class="btn">Lagre hendelse</button>
+        <div id="suksess-melding" class="suksess-melding" style="display:none;">✓ Hendelse lagret!</div>
+      </div>
+    </div>
+
+    <div class="høyre">
+      <div class="boks">
+        <h2>Alle hendelser</h2>
+        
+        <div class="filter">
+          <select id="filter-status">
+            <option value="">Alle statuser</option>
+            <option value="Ny">Ny</option>
+            <option value="Under behandling">Under behandling</option>
+            <option value="Løst">Løst</option>
+          </select>
+          <select id="filter-prioritet">
+            <option value="">Alle prioriteter</option>
+            <option value="Høy">Høy</option>
+            <option value="Middels">Middels</option>
+            <option value="Lav">Lav</option>
+          </select>
+        </div>
+
+        <div class="stats">
+          <p>Totalt: <strong id="stat-total">0</strong></p>
+          <p>Høy prioritet: <strong id="stat-hoy">0</strong></p>
+          <p>Under behandling: <strong id="stat-under">0</strong></p>
+          <p>Løst: <strong id="stat-lost">0</strong></p>
+        </div>
+
+
+        <table class="tabell" id="tabell">
+          <thead>
+            <tr>
+              <th>Tittel</th>
+              <th>Kategori</th>
+              <th>Prioritet</th>
+              <th>Status</th>
+              <th>Dato</th>
+              <th>Handlinger</th>
+            </tr>
+          </thead>
+          <tbody id="tabell-body">
+            <tr><td colspan="6">Laster data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
